@@ -1,0 +1,681 @@
+/* Reports page: clear hierarchy, readable export cards and explicit data states. */
+
+.dashboard-shell.reports-page-type .report-intro {
+  align-items: center;
+  background: radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 42%),linear-gradient(135deg,var(--surface),var(--surface-soft));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: flex;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 25px 27px;
+}
+
+.dashboard-shell.reports-page-type .report-intro-mark {
+  align-items: center;
+  background: linear-gradient(145deg,#ff8b58,var(--accent));
+  border: 1px solid color-mix(in srgb,var(--accent) 58%,white);
+  border-radius: 15px;
+  box-shadow: 0 9px 24px rgb(242 86 35 / 21%);
+  color: #17110e;
+  display: flex;
+  flex: none;
+  height: 58px;
+  justify-content: center;
+  min-width: 58px;
+}
+
+.dashboard-shell.reports-page-type .report-intro-mark svg {
+  height: 26px;
+  width: 26px;
+}
+
+.dashboard-shell.reports-page-type .report-intro-copy {
+  flex: 1;
+  min-width: 220px;
+}
+
+.dashboard-shell.reports-page-type .report-kicker {
+  color: var(--accent);
+  display: block;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.15px;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+.dashboard-shell.reports-page-type .report-intro h2 {
+  font-size: 25px;
+  letter-spacing: -.75px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.dashboard-shell.reports-page-type .report-intro p {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 7px 0 0;
+}
+
+.dashboard-shell.reports-page-type .report-connection,.dashboard-shell.reports-page-type .report-source-status {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-soft);
+  display: inline-flex;
+  flex: none;
+  font-size: 12px;
+  font-weight: 650;
+  gap: 8px;
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+
+.dashboard-shell.reports-page-type .report-connection i {
+  background: var(--text-faint);
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.dashboard-shell.reports-page-type .report-connection.online {
+  border-color: color-mix(in srgb,#46a879 38%,var(--line));
+  color: #37895f;
+}
+
+.dashboard-shell.reports-page-type .report-connection.online i,.dashboard-shell.reports-page-type .report-source-status.ready:before {
+  background: #46a879;
+}
+
+.dashboard-shell.reports-page-type .report-connection.loading i {
+  animation: report-pulse 1s ease-in-out infinite alternate;
+  background: var(--accent);
+}
+
+.dashboard-shell.reports-page-type .report-connection.offline {
+  color: var(--text-faint);
+}
+
+.dashboard-shell.reports-page-type .report-refresh {
+  align-items: center;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: #17110e;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 15px;
+  transition: background .18s,color .18s,border-color .18s;
+}
+
+.dashboard-shell.reports-page-type .report-refresh svg {
+  height: 16px;
+  width: 16px;
+}
+
+.dashboard-shell.reports-page-type .report-refresh:hover:not(:disabled) {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dashboard-shell.reports-page-type .report-refresh:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.dashboard-shell.reports-page-type .reports-error {
+  align-items: flex-start;
+  background: color-mix(in srgb,#e74e45 9%,var(--surface));
+  border: 1px solid color-mix(in srgb,#e74e45 38%,var(--line));
+  border-radius: 12px;
+  color: #c5453d;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 4px;
+  line-height: 1.5;
+  margin: 0 0 18px;
+  padding: 13px 16px;
+}
+
+.dashboard-shell.reports-page-type .reports-error span {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.dashboard-shell.reports-page-type .report-summary {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin: 0 0 31px;
+}
+
+.dashboard-shell.reports-page-type .report-summary>div {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  display: flex;
+  gap: 12px;
+  min-height: 82px;
+  padding: 14px 16px;
+}
+
+.dashboard-shell.reports-page-type .report-summary-icon {
+  align-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  color: var(--accent);
+  display: flex;
+  flex: none;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.dashboard-shell.reports-page-type .report-summary-icon svg {
+  height: 20px;
+  width: 20px;
+}
+
+.dashboard-shell.reports-page-type .report-summary>div>span:last-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dashboard-shell.reports-page-type .report-summary small {
+  color: var(--text-faint);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .75px;
+}
+
+.dashboard-shell.reports-page-type .report-summary strong {
+  font-size: 23px;
+  letter-spacing: -.5px;
+  line-height: 1.1;
+}
+
+.dashboard-shell.reports-page-type .reports-heading {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 15px;
+}
+
+.dashboard-shell.reports-page-type .reports-heading .report-kicker {
+  margin-bottom: 5px;
+}
+
+.dashboard-shell.reports-page-type .reports-heading h2 {
+  font-size: 25px;
+  letter-spacing: -.6px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.dashboard-shell.reports-page-type .reports-heading p {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+
+.dashboard-shell.reports-page-type .report-source-note {
+  align-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  color: var(--accent);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 7px;
+  padding: 8px 12px;
+}
+
+.dashboard-shell.reports-page-type .report-source-note svg {
+  height: 15px;
+  width: 15px;
+}
+
+.dashboard-shell.reports-page-type .report-grid {
+  display: grid;
+  gap: 17px;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-bottom: 23px;
+}
+
+.dashboard-shell.reports-page-type .report-card {
+  background: linear-gradient(155deg,var(--surface),color-mix(in srgb,var(--surface) 95%,var(--accent-soft)));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 22px;
+  transition: border-color .18s,transform .18s,box-shadow .18s;
+}
+
+.dashboard-shell.reports-page-type .report-card:hover {
+  border-color: color-mix(in srgb,var(--accent) 48%,var(--line));
+  box-shadow: 0 13px 32px rgb(0 0 0 / 9%);
+  transform: translateY(-2px);
+}
+
+.dashboard-shell.reports-page-type .report-card-top {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.dashboard-shell.reports-page-type .report-card-icon {
+  align-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  color: var(--accent);
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.dashboard-shell.reports-page-type .report-card-icon svg {
+  height: 23px;
+  width: 23px;
+}
+
+.dashboard-shell.reports-page-type .report-source-status {
+  font-size: 11px;
+  padding: 7px 10px;
+}
+
+.dashboard-shell.reports-page-type .report-source-status.ready:before {
+  border-radius: 50%;
+  content: "";
+  height: 7px;
+  width: 7px;
+}
+
+.dashboard-shell.reports-page-type .report-card-copy {
+  margin-top: 17px;
+}
+
+.dashboard-shell.reports-page-type .report-card-type {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .9px;
+}
+
+.dashboard-shell.reports-page-type .report-card h3 {
+  font-size: 21px;
+  letter-spacing: -.45px;
+  line-height: 1.25;
+  margin: 5px 0 7px;
+}
+
+.dashboard-shell.reports-page-type .report-card>p,.dashboard-shell.reports-page-type .report-card-copy p {
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  min-height: 67px;
+}
+
+.dashboard-shell.reports-page-type .report-meta {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  margin: 17px 0 13px;
+  padding-top: 13px;
+}
+
+.dashboard-shell.reports-page-type .report-meta span {
+  background: transparent;
+  border: 0;
+  color: var(--text-faint);
+  font-size: 13px;
+  padding: 0;
+}
+
+.dashboard-shell.reports-page-type .report-download {
+  align-items: center;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: #17110e;
+  display: flex;
+  font-size: 14px;
+  font-weight: 750;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: auto;
+  min-height: 46px;
+  padding: 0 16px;
+  transition: background .18s,color .18s,border-color .18s;
+  width: 100%;
+}
+
+.dashboard-shell.reports-page-type .report-download svg {
+  height: 17px;
+  width: 17px;
+}
+
+.dashboard-shell.reports-page-type .report-download:hover:not(:disabled) {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dashboard-shell.reports-page-type .report-download:disabled {
+  background: var(--surface-soft);
+  border-color: var(--line);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.dashboard-shell.reports-page-type .report-unavailable-copy {
+  color: var(--text-faint);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: auto;
+  min-height: 46px;
+  padding: 11px 2px 0;
+}
+
+.dashboard-shell.reports-page-type .report-availability-panel {
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.dashboard-shell.reports-page-type .report-availability-panel .section-panel-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dashboard-shell.reports-page-type .report-availability-panel .report-kicker {
+  margin-bottom: 4px;
+}
+
+.dashboard-shell.reports-page-type .report-availability-panel h2 {
+  font-size: 21px;
+  letter-spacing: -.35px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.dashboard-shell.reports-page-type .report-availability-panel .section-panel-heading p {
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+.dashboard-shell.reports-page-type .report-availability-note {
+  align-items: flex-start;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  gap: 11px;
+  padding: 14px 15px;
+}
+
+.dashboard-shell.reports-page-type .report-availability-note>span {
+  align-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  color: var(--accent);
+  display: flex;
+  flex: none;
+  font-size: 14px;
+  font-weight: 750;
+  height: 27px;
+  justify-content: center;
+  width: 27px;
+}
+
+.dashboard-shell.reports-page-type .report-availability-note p {
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 1px 0 0;
+}
+
+@keyframes report-pulse {
+  from {
+    opacity: .4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width:1120px) {
+  .dashboard-shell.reports-page-type .report-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .dashboard-shell.reports-page-type .report-summary {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width:700px) {
+  .dashboard-shell.reports-page-type .page-heading h1 {
+    font-size: 32px;
+  }
+  .dashboard-shell.reports-page-type .page-heading p {
+    font-size: 15px;
+  }
+  .dashboard-shell.reports-page-type .report-intro {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 19px;
+  }
+  .dashboard-shell.reports-page-type .report-intro-mark {
+    height: 48px;
+    min-width: 48px;
+  }
+  .dashboard-shell.reports-page-type .report-intro-copy {
+    min-width: calc(100% - 65px);
+  }
+  .dashboard-shell.reports-page-type .report-intro h2 {
+    font-size: 21px;
+  }
+  .dashboard-shell.reports-page-type .report-intro p {
+    font-size: 14px;
+  }
+  .dashboard-shell.reports-page-type .report-connection {
+    margin-left: 61px;
+  }
+  .dashboard-shell.reports-page-type .report-refresh {
+    margin-left: auto;
+  }
+  .dashboard-shell.reports-page-type .report-summary {
+    gap: 9px;
+    margin-bottom: 25px;
+  }
+  .dashboard-shell.reports-page-type .report-summary>div {
+    gap: 9px;
+    min-height: 72px;
+    padding: 11px;
+  }
+  .dashboard-shell.reports-page-type .report-summary-icon {
+    height: 36px;
+    width: 36px;
+  }
+  .dashboard-shell.reports-page-type .report-summary-icon svg {
+    height: 18px;
+    width: 18px;
+  }
+  .dashboard-shell.reports-page-type .report-summary small {
+    font-size: 9px;
+  }
+  .dashboard-shell.reports-page-type .report-summary strong {
+    font-size: 20px;
+  }
+  .dashboard-shell.reports-page-type .reports-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .dashboard-shell.reports-page-type .reports-heading h2 {
+    font-size: 22px;
+  }
+  .dashboard-shell.reports-page-type .reports-heading p {
+    font-size: 14px;
+  }
+  .dashboard-shell.reports-page-type .report-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-shell.reports-page-type .report-card {
+    min-height: 265px;
+    padding: 19px;
+  }
+  .dashboard-shell.reports-page-type .report-card h3 {
+    font-size: 20px;
+  }
+  .dashboard-shell.reports-page-type .report-card-copy p {
+    min-height: auto;
+  }
+  .dashboard-shell.reports-page-type .report-availability-panel {
+    padding: 17px;
+  }
+  .dashboard-shell.reports-page-type .report-availability-panel .section-panel-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width:400px) {
+  .dashboard-shell.reports-page-type .report-connection {
+    margin-left: 0;
+  }
+  .dashboard-shell.reports-page-type .report-refresh {
+    margin-left: 0;
+  }
+  .dashboard-shell.reports-page-type .report-summary>div {
+    gap: 7px;
+    padding: 9px;
+  }
+  .dashboard-shell.reports-page-type .report-summary-icon {
+    height: 31px;
+    width: 31px;
+  }
+  .dashboard-shell.reports-page-type .report-summary small {
+    font-size: 8px;
+    letter-spacing: .45px;
+  }
+  .dashboard-shell.reports-page-type .report-source-status {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width:760px) {
+  .dashboard-shell.reports-page-type .report-intro {
+    display: grid;
+    grid-template-columns: 48px minmax(0,1fr);
+    align-items: center;
+    gap: 13px;
+  }
+  .dashboard-shell.reports-page-type .report-intro-mark {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .dashboard-shell.reports-page-type .report-intro-copy {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .dashboard-shell.reports-page-type .report-connection {
+    grid-column: 1/-1;
+    justify-self: start;
+    margin: 0;
+  }
+  .dashboard-shell.reports-page-type .report-refresh {
+    grid-column: 1/-1;
+    justify-self: stretch;
+    margin: 0;
+    width: 100%;
+  }
+}
+
+.dashboard-shell.reports-page-type .reports-error.needs-sign-in {
+  align-items: center;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.dashboard-shell.reports-page-type .reports-error.needs-sign-in>div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dashboard-shell.reports-page-type .report-signin-link {
+  align-items: center;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: #17110e;
+  display: inline-flex;
+  flex: none;
+  font-size: 13px;
+  font-weight: 750;
+  gap: 10px;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  transition: background .18s,color .18s;
+}
+
+.dashboard-shell.reports-page-type .report-signin-link:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.dashboard-shell.reports-page-type .report-source-status.requires-sign-in {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.dashboard-shell.reports-page-type .report-card-top>.report-source-status {
+  flex: none;
+  height: auto;
+  line-height: 1.2;
+  min-height: 0;
+  min-width: 0;
+  padding: 7px 10px;
+  text-align: center;
+  white-space: nowrap;
+  width: auto;
+}
+
+@media (max-width:700px) {
+  .dashboard-shell.reports-page-type .reports-error.needs-sign-in {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dashboard-shell.reports-page-type .report-signin-link {
+    width: 100%;
+  }
+}

@@ -1,0 +1,7 @@
+import Link from "next/link";
+
+export const metadata = { title: "Privacy Policy | Northstar", description: "How Northstar handles account and store information." };
+
+export default function PrivacyPage() {
+  return <main className="legal-page"><article className="legal-content"><Link className="legal-back" href="/register">← Back to create account</Link><span className="auth-kicker">NORTHSTAR</span><h1>Privacy Policy</h1><p className="legal-updated">Last updated: December 1, 2026</p><p>This page describes the information Northstar stores to provide your workspace.</p><h2>Information we store</h2><p>We store the account details you provide, such as your name and email, together with the store, product, customer and order records you add to Northstar.</p><h2>How information is used</h2><p>Your information is used to sign you in, show your workspace data, provide dashboard summaries and keep your account settings working. We do not use your store records to create sample business activity.</p><h2>Security and retention</h2><p>Passwords are stored as protected hashes, and account sessions use secure, HTTP-only cookies. Workspace records remain associated with your account until you or an administrator remove them.</p><h2>Your choices</h2><p>You can update your profile and account settings in the dashboard. To request account or data removal, contact your workspace administrator.</p><p>For questions, visit the <Link href="/help">Help center</Link>.</p></article></main>;
+}

@@ -1,0 +1,308 @@
+/* Theme tokens: default/light mode */
+
+html,body {
+  background: var(--background);
+  color: var(--ink);
+  transition: background-color .2s,color .2s;
+}
+
+.sidebar,.topbar,.stat-card,.panel {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.workspace,.upgrade-card,.table-wrap thead {
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
+
+.workspace-logo {
+  background: #171717;
+  border: 1px solid #303030;
+  color: #fff;
+}
+
+.brand-mark span {
+  background: var(--accent);
+}
+
+.nav-link {
+  color: var(--text-soft);
+}
+
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-link small {
+  background: var(--surface-soft);
+  color: var(--text-soft);
+}
+
+.nav-label,.workspace-text small,.workspace .chevron,.profile-info small,.panel-heading p,.orders-heading p,.chart-summary small,.y-labels,.x-labels,.table-footer,.page-footer,.breadcrumb span,.breadcrumb b {
+  color: var(--text-faint);
+}
+
+.help-icon {
+  border-color: var(--muted);
+}
+
+.upgrade-stars,.stat-icon.violet,.stat-icon.orange {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.upgrade-card p,.profile-info,.stat-top,.channel-name,.icon-button,.profile>svg,.plain-more,.row-more {
+  color: var(--text-soft);
+}
+
+.upgrade-card button,.page-footer a:hover {
+  color: var(--accent);
+}
+
+.profile-avatar,.top-avatar {
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.topbar {
+  box-shadow: var(--shadow);
+}
+
+.top-divider {
+  background: var(--line);
+}
+
+.notification-button i {
+  border-color: var(--surface);
+}
+
+.page-heading h1 span {
+  color: var(--accent);
+}
+
+.button-light,.period-select,.theme-toggle,.table-footer button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-soft);
+}
+
+.theme-toggle {
+  align-items: center;
+  border-radius: 7px;
+  display: flex;
+  font-size: 12px;
+  gap: 6px;
+  height: 30px;
+  padding: 0 9px;
+}
+
+.theme-toggle:hover,.button-light:hover,.period-select:hover {
+  border-color: var(--accent);
+}
+
+.button-primary {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  box-shadow: 0 2px 7px #f2562328;
+  color: #171717;
+}
+
+.button-primary:hover {
+  background: #df4515;
+}
+
+.stat-icon.blue {
+  background: #e9eef1;
+  color: #68777f;
+}
+
+.stat-icon.green {
+  background: #e8f2eb;
+  color: #4f8a62;
+}
+
+.trend,.orders-heading p strong {
+  color: #37885d;
+}
+
+.sparkline.violet,.sparkline.orange {
+  color: var(--accent);
+}
+
+.bar {
+  background: color-mix(in srgb,var(--accent) 18%,var(--surface));
+}
+
+.bar.highlight,.bar.highlight span,.legend-dot.current,.violet-dot {
+  background: var(--accent);
+}
+
+.bar.highlight span {
+  border-color: var(--surface);
+}
+
+.legend-dot.previous {
+  background: var(--line);
+}
+
+.donut {
+  background: conic-gradient(var(--accent) 0 58.3%,#858b90 58.3% 84.3%,#c5c9cc 84.3% 100%);
+}
+
+.donut:before {
+  background: var(--surface);
+}
+
+.blue-dot {
+  background: #858b90;
+}
+
+.orange-dot {
+  background: #c5c9cc;
+}
+
+.channel-list strong small,.customer small {
+  color: var(--text-faint);
+}
+
+th {
+  border-color: var(--line);
+  color: var(--text-faint);
+}
+
+td {
+  border-color: var(--line);
+  color: var(--text-soft);
+}
+
+.orders-heading,.table-footer {
+  border-color: var(--line);
+}
+
+.order-id,.amount-cell,.customer strong,.table-footer strong {
+  color: var(--ink);
+}
+
+.customer-avatar.lavender,.customer-avatar.peach {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.customer-avatar.mint {
+  background: #e6f2e9;
+  color: #4f8a62;
+}
+
+.customer-avatar.sky {
+  background: #e9eef1;
+  color: #68777f;
+}
+
+.customer-avatar.rose {
+  background: #f5e9e5;
+  color: #a96d55;
+}
+
+.status.paid {
+  background: #e8f3eb;
+  color: #41845a;
+}
+
+.status.pending {
+  background: var(--accent-soft);
+  color: #bd4f22;
+}
+
+.status.cancelled {
+  background: #f6e8e6;
+  color: #ad5e55;
+}
+
+input[type=checkbox] {
+  accent-color: var(--accent);
+}
+
+:root[data-theme="dark"] .sidebar,:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .stat-card,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .donut:before {
+  background: #000;
+}
+
+:root[data-theme="dark"] .workspace,:root[data-theme="dark"] .upgrade-card,:root[data-theme="dark"] .table-wrap thead,:root[data-theme="dark"] .button-light,:root[data-theme="dark"] .period-select,:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .table-footer button {
+  background: #080808;
+}
+
+:root[data-theme="dark"] .button-primary {
+  background: #f25623;
+  border-color: #f25623;
+  color: #171717;
+}
+
+:root[data-theme="dark"] .stat-icon.blue {
+  background: #171a1c;
+  color: #aab5bb;
+}
+
+:root[data-theme="dark"] .stat-icon.green {
+  background: #172019;
+  color: #81bd91;
+}
+
+:root[data-theme="dark"] .trend,:root[data-theme="dark"] .orders-heading p strong {
+  color: #83c999;
+}
+
+:root[data-theme="dark"] .bar {
+  background: #35180f;
+}
+
+:root[data-theme="dark"] .legend-dot.previous {
+  background: #353535;
+}
+
+:root[data-theme="dark"] .donut {
+  background: conic-gradient(#f25623 0 58.3%,#696662 58.3% 84.3%,#b9aaa0 84.3% 100%);
+}
+
+:root[data-theme="dark"] .blue-dot {
+  background: #696662;
+}
+
+:root[data-theme="dark"] .orange-dot {
+  background: #b9aaa0;
+}
+
+:root[data-theme="dark"] .customer-avatar.lavender,:root[data-theme="dark"] .customer-avatar.peach {
+  background: #2d1b14;
+  color: #f28a5e;
+}
+
+:root[data-theme="dark"] .customer-avatar.mint {
+  background: #19251d;
+  color: #86bd94;
+}
+
+:root[data-theme="dark"] .customer-avatar.sky {
+  background: #1d2326;
+  color: #aab7bc;
+}
+
+:root[data-theme="dark"] .customer-avatar.rose {
+  background: #2b1c1a;
+  color: #d49a8a;
+}
+
+:root[data-theme="dark"] .status.paid {
+  background: #19261e;
+  color: #88c99a;
+}
+
+:root[data-theme="dark"] .status.pending {
+  background: #351c15;
+  color: #ff9a70;
+}
+
+:root[data-theme="dark"] .status.cancelled {
+  background: #2b1a18;
+  color: #d78b7f;
+}

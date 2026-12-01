@@ -1,0 +1,16 @@
+const express = require("express");
+const products = require("../controllers/productController");
+const customers = require("../controllers/customerController");
+const dashboard = require("../controllers/dashboardController");
+const router = express.Router();
+router.get("/products", products.listProducts);
+router.post("/products", products.createProduct);
+router.patch("/products/:id", products.updateProduct);
+router.delete("/products/:id", products.deleteProduct);
+router.get("/customers", customers.listCustomers);
+router.post("/customers", customers.createCustomer);
+router.patch("/customers/:id", customers.updateCustomer);
+router.delete("/customers/:id", customers.deleteCustomer);
+router.get("/dashboard", dashboard.getDashboard);
+router.post("/orders", dashboard.createOrder);
+module.exports = router;
