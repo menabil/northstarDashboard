@@ -36,11 +36,11 @@ Copy `.env.example` to `.env.local` and adjust the values. If `SITE_URL` is not 
 
 ## Features
 
-- Email/password and Google sign-in with session cookies
+- Email/password sign-in with session cookies
 - Password reset flow
-- Landing, About, Privacy, Terms and Help pages
-- Dashboard with overview, analytics, products, customers and reports
-- CSV export for products, customers and reports
+- About, Privacy and Terms pages
+- Dashboard with overview, analytics, products and customers
+- CSV export for products and customers
 - Light/dark theme with `localStorage` persistence
 
 ## Project structure

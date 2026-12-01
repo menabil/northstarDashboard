@@ -18,15 +18,11 @@ const userSchema = new mongoose.Schema({
     type: String,
     select: false
   },
-  googleId: {
-    type: String,
-    unique: true,
-    sparse: true,
-    select: false
-  },
   passwordResetHash: {
     type: String,
-    select: false
+    select: false,
+    index: true,
+    sparse: true
   },
   passwordResetExpiresAt: {
     type: Date,

@@ -1,6 +1,5 @@
 const express = require("express");
 const controller = require("../controllers/authController");
-const oauth = require("../controllers/oauthController");
 const {
   loginLimiter,
   registrationLimiter,
@@ -8,8 +7,6 @@ const {
   recoveryLimiter
 } = require("../middleware/authRateLimit");
 const router = express.Router();
-router.get("/google", oauth.startGoogleSignIn);
-router.get("/google/callback", oauth.completeGoogleSignIn);
 router.post("/forgot-password", recoveryLimiter, controller.requestPasswordReset);
 router.post("/reset-password", recoveryLimiter, controller.resetPassword);
 router.post("/register", registrationLimiter, controller.register);

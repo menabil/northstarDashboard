@@ -61,14 +61,14 @@ function relativeTime(value) {
 }
 
 function Sidebar({ user, productCount, onNavigate }) {
-  const main = [["Overview", "grid", "/dashboard"], ["Analytics", "chart", "/analytics"], ["Products", "box", "/products"], ["Customers", "users", "/customers"], ["Reports", "chartbar", "/reports"]];
+  const main = [["Overview", "grid", "/dashboard"], ["Analytics", "chart", "/analytics"], ["Products", "box", "/products"], ["Customers", "users", "/customers"]];
   return <aside className="sidebar">
     <Link className="brand" href="/dashboard"><span className="brand-mark"><span/><span/><span/><span/></span><span>northstar</span></Link>
     <div className="workspace"><span className="workspace-logo">N</span><span className="workspace-text"><strong>{user.storeName || "Northstar Store"}</strong><small>Workspace</small></span><span className="chevron">⌄</span></div>
     <div className="nav-label">WORKSPACE</div>
     <nav className="side-nav">{main.map(([label, icon, href], index) => <Link className={`nav-link ${index === 0 ? "active" : ""}`} href={href} key={label} aria-current={index === 0 ? "page" : undefined} onClick={onNavigate}><Icon name={icon}/><span>{label}</span>{label === "Products" && <small>{productCount}</small>}</Link>)}</nav>
     <div className="nav-label tools-label">PREFERENCES</div>
-    <nav className="side-nav"><Link className="nav-link" href="/settings" onClick={onNavigate}><Icon name="settings"/><span>Settings</span></Link><Link className="nav-link" href="/help" onClick={onNavigate}><span className="help-icon">?</span><span>Help center</span></Link></nav>
+    <nav className="side-nav"><Link className="nav-link" href="/settings" onClick={onNavigate}><Icon name="settings"/><span>Settings</span></Link></nav>
     <div className="sidebar-bottom"><Link className="profile sidebar-account" href="/settings" aria-label={`Account settings for ${user.name}`} onClick={onNavigate}><div className="profile-avatar">{initials(user.name)}</div><div className="profile-info"><strong>{user.name}</strong><small>{user.email}</small></div><span className="sidebar-account-arrow" aria-hidden="true">↗</span></Link></div>
   </aside>;
 }
@@ -255,7 +255,7 @@ export default function DashboardPage({ initialUser }) {
           <div className="table-footer"><span>Showing <strong>{filteredOrders.length ? pageIndex * pageSize + 1 : 0}–{Math.min((pageIndex + 1) * pageSize, filteredOrders.length)}</strong> of <strong>{filteredOrders.length}</strong> matching orders</span><div><button type="button" disabled={pageIndex === 0} onClick={() => setPageIndex((page) => Math.max(0, page - 1))}>← Previous</button><button type="button" disabled={pageIndex >= pageCount - 1} onClick={() => setPageIndex((page) => Math.min(pageCount - 1, page + 1))}>Next →</button></div></div>
         </section>
       </>}
-      <footer className="page-footer"><span>© 2026 Northstar Inc.</span><span><Link href="/help">Help</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></span><span className="footer-status"><i/> All systems operational</span></footer>
+      <footer className="page-footer"><span>© 2026 Northstar Inc.</span><span><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></span><span className="footer-status"><i/> All systems operational</span></footer>
     </div>
   </main>
 

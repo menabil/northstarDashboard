@@ -37,10 +37,15 @@ function createRateLimiter({ limit, windowMs, message }) {
 }
 
 const authWindow = 15 * 60 * 1000;
-const authLimiter = createRateLimiter({
+const loginLimiter = createRateLimiter({
   limit: 10,
   windowMs: authWindow,
-  message: "Too many account authentication attempts. Please wait and try again.",
+  message: "Too many sign-in attempts. Please wait and try again.",
+});
+const registrationLimiter = createRateLimiter({
+  limit: 10,
+  windowMs: authWindow,
+  message: "Too many account creation attempts. Please wait and try again.",
 });
 const passwordLimiter = createRateLimiter({
   limit: 5,
@@ -54,8 +59,8 @@ const recoveryLimiter = createRateLimiter({
 });
 
 module.exports = {
-  loginLimiter: authLimiter,
-  registrationLimiter: authLimiter,
+  loginLimiter,
+  registrationLimiter,
   passwordLimiter,
   recoveryLimiter,
 };

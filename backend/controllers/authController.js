@@ -80,21 +80,27 @@ async function resetPassword(req, res, next) {
     if (password.length < 8 || password.length > 128) return res.status(400).json({
       message: "Password must be between 8 and 128 characters."
     });
-    const user = await User.findOne({
+    const salt = crypto.randomBytes(16).toString("hex");
+    const passwordHash = await scrypt(password, salt, 64);
+    const user = await User.findOneAndUpdate({
       passwordResetHash: tokenDigest(token),
       passwordResetExpiresAt: {
         $gt: new Date()
       }
-    }).select("+passwordHash +passwordResetHash +passwordResetExpiresAt");
+    }, {
+      $set: {
+        passwordHash: `${salt}:${passwordHash.toString("hex")}`
+      },
+      $unset: {
+        passwordResetHash: 1,
+        passwordResetExpiresAt: 1
+      }
+    }, {
+      new: true
+    });
     if (!user) return res.status(400).json({
       message: "This password reset link is invalid or expired. Request a new one."
     });
-    const salt = crypto.randomBytes(16).toString("hex");
-    const passwordHash = await scrypt(password, salt, 64);
-    user.passwordHash = `${salt}:${passwordHash.toString("hex")}`;
-    user.passwordResetHash = undefined;
-    user.passwordResetExpiresAt = undefined;
-    await user.save();
     await Session.deleteMany({
       user: user._id
     });

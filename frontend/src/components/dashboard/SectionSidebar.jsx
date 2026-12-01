@@ -7,12 +7,10 @@ const navigation = [
   ["Analytics", "⌁", "/analytics"],
   ["Products", "▱", "/products"],
   ["Customers", "♙", "/customers"],
-  ["Reports", "▤", "/reports"],
 ];
 
 const preferences = [
   ["Settings", "⚙", "/settings"],
-  ["Help center", "?", "/help"],
 ];
 
 function initials(name) {

@@ -9,7 +9,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/dashboard", "/analytics", "/products", "/customers", "/reports", "/settings"],
+      disallow: ["/api/", "/dashboard", "/analytics", "/products", "/customers", "/settings"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };

@@ -728,44 +728,6 @@ button:focus-visible {
   margin: 0 0 26px;
 }
 
-.auth-google {
-  align-items: center;
-  background: var(--auth-panel-alt);
-  border: 1px solid var(--auth-border);
-  border-radius: 999px;
-  color: var(--auth-text);
-  display: flex;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 10px;
-  height: 43px;
-  justify-content: center;
-  transition: border-color .18s,background-color .18s;
-  width: 100%;
-}
-
-.auth-google:hover {
-  background: transparent;
-  border-color: var(--accent);
-}
-
-.auth-divider {
-  align-items: center;
-  color: var(--auth-faint);
-  display: flex;
-  font-size: 8px;
-  gap: 12px;
-  letter-spacing: 1px;
-  margin: 21px 0;
-}
-
-.auth-divider:before,.auth-divider:after {
-  background: var(--auth-divider);
-  content: "";
-  flex: 1;
-  height: 1px;
-}
-
 .auth-form {
   display: grid;
   gap: 15px;
@@ -897,7 +859,7 @@ button:focus-visible {
   transform: translateY(-1px);
 }
 
-.auth-submit:focus-visible,.auth-google:focus-visible,.password-toggle:focus-visible {
+.auth-submit:focus-visible,.password-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -1033,13 +995,8 @@ button:focus-visible {
   background: transparent;
 }
 
-.icon-button:hover,.plain-more:hover,.row-more:hover,.upgrade-card button:hover,.password-toggle:hover,.auth-google:hover {
+.icon-button:hover,.plain-more:hover,.row-more:hover,.upgrade-card button:hover,.password-toggle:hover {
   background: transparent;
-}
-
-.auth-google:hover {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 :root[data-theme="dark"] .button-light:hover,:root[data-theme="dark"] .theme-toggle:hover,:root[data-theme="dark"] .period-select:hover,:root[data-theme="dark"] .table-footer button:not(:disabled):hover {

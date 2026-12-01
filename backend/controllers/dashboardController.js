@@ -280,24 +280,22 @@ async function createOrder(req, res, next) {
       status
     });
     try {
-      const customer = await Customer.findOne({
+      await Customer.findOneAndUpdate({
         owner: session.user._id,
         email: customerEmail
-      });
-      if (customer) {
-        customer.name = customerName;
-        customer.orders += status === "Cancelled" ? 0 : 1;
-        customer.totalSpent += status === "Paid" ? amount : 0;
-        await customer.save();
-      } else {
-        await Customer.create({
-          owner: session.user._id,
-          name: customerName,
-          email: customerEmail,
+      }, {
+        $set: {
+          name: customerName
+        },
+        $inc: {
           orders: status === "Cancelled" ? 0 : 1,
           totalSpent: status === "Paid" ? amount : 0
-        });
-      }
+        }
+      }, {
+        upsert: true,
+        new: true,
+        setDefaultsOnInsert: true
+      });
     } catch (error) {
       await Order.deleteOne({
         _id: order._id,

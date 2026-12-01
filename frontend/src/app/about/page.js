@@ -16,7 +16,7 @@ export default function AboutPage() {
           Northstar brings your products, customers and orders together in one clear workspace, so you can spend less time searching for numbers and more time acting on them.
         </p>
         <p className="about-copy mt-4 text-lg leading-8">
-          From daily sales and inventory to customer history and reports, everything lives in a single dashboard built to help small teams understand their business and keep growing.
+          From daily sales and inventory to customer history and insights, everything lives in a single dashboard built to help small teams understand their business and keep growing.
         </p>
       </Container>
     </div>

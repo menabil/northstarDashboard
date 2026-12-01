@@ -10,9 +10,7 @@ import { SectionTopbar } from "./SectionTopbar";
 import { AnalyticsContent } from "./sections/AnalyticsContent";
 import { ProductsContent } from "./sections/ProductsContent";
 import { CustomersContent } from "./sections/CustomersContent";
-import { ReportsContent } from "./sections/ReportsContent";
 import { SettingsContent } from "./sections/SettingsContent";
-import { HelpContent } from "./sections/HelpContent";
 const pageDetails = {
   Analytics: {
     eyebrow: "PERFORMANCE",
@@ -26,17 +24,9 @@ const pageDetails = {
     eyebrow: "RELATIONSHIPS",
     description: "A closer look at the people behind every order."
   },
-  Reports: {
-    eyebrow: "INSIGHTS",
-    description: "Clear reports to help you make your next move with confidence."
-  },
   Settings: {
     eyebrow: "WORKSPACE",
     description: "Manage your account and store preferences."
-  },
-  "Help center": {
-    eyebrow: "SUPPORT",
-    description: "Helpful answers and guides for your Northstar workspace."
   }
 };
 export default function SectionPage({
@@ -56,12 +46,13 @@ export default function SectionPage({
   const [productCount, setProductCount] = useState(0);
   const current = pageDetails[section];
   useEffect(() => {
+    if (section === "Products") return undefined;
     fetch(`${API_BASE_URL}/products`, {
       credentials: "include"
     }).then(response => response.ok ? response.json() : null).then(result => {
       if (Array.isArray(result?.products)) setProductCount(result.products.length);
     }).catch(() => {});
-  }, []);
+  }, [section]);
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
   }, [darkMode]);
@@ -78,18 +69,14 @@ export default function SectionPage({
   }, [darkMode]);
   const content = useMemo(() => {
     if (section === "Analytics") return <AnalyticsContent />;
-    if (section === "Products") return <ProductsContent search={search} setSearch={setSearch} notify={setFeedback} />;
+    if (section === "Products") return <ProductsContent search={search} setSearch={setSearch} notify={setFeedback} onProductsLoaded={setProductCount} />;
     if (section === "Customers") return <CustomersContent search={search} setSearch={setSearch} notify={setFeedback} />;
-    if (section === "Reports") return <ReportsContent notify={setFeedback} />;
-    if (section === "Settings") return <SettingsContent user={user} notify={setFeedback} activeTab={settingsTab} setActiveTab={setSettingsTab} onUserUpdated={setUser} darkMode={darkMode} toggleTheme={toggleTheme} />;
-    return <HelpContent search={search} setSearch={setSearch} />;
+    return <SettingsContent user={user} notify={setFeedback} activeTab={settingsTab} setActiveTab={setSettingsTab} onUserUpdated={setUser} darkMode={darkMode} toggleTheme={toggleTheme} />;
   }, [section, search, settingsTab, darkMode, toggleTheme, user]);
-  const searchableSection = ["Products", "Customers", "Help center"].includes(section);
+  const searchableSection = ["Products", "Customers"].includes(section);
   const pageType = {
     Products: "products-page-type",
     Customers: "customers-page-type",
-    Reports: "reports-page-type",
-    "Help center": "help-page-type",
   }[section] || "";
 
   return (
@@ -123,7 +110,6 @@ export default function SectionPage({
           <footer className="page-footer">
             <span>© 2026 Northstar Inc.</span>
             <span>
-              <Link href="/help">Help</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
             </span>

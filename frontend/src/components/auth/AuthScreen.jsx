@@ -12,15 +12,6 @@ function Brand() {
   </Link>;
 }
 
-function GoogleMark() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
-    <path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.37Z"/>
-    <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.4l-3.24-2.52c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.06v2.6A10 10 0 0 0 12 22Z"/>
-    <path fill="#FBBC05" d="M6.41 13.92a6 6 0 0 1 0-3.84v-2.6H3.06a10 10 0 0 0 0 9.04l3.35-2.6Z"/>
-    <path fill="#EA4335" d="M12 5.96c1.47 0 2.79.5 3.82 1.5l2.87-2.87C16.96 2.98 14.7 2 12 2a10 10 0 0 0-8.94 5.48l3.35 2.6C7.2 7.72 9.4 5.96 12 5.96Z"/>
-  </svg>;
-}
-
 function Field({ label, name, type = "text", placeholder, autoComplete, passwordVisible }) {
   return <label className="auth-field">
     <span>{label}</span>
@@ -30,12 +21,6 @@ function Field({ label, name, type = "text", placeholder, autoComplete, password
 
 const authErrorMessages = {
   "auth-service-unavailable": "We could not verify your session. Make sure the backend is running, then try again.",
-  "google-not-configured": "Google sign-in is not configured yet. Add the Google OAuth credentials to backend/.env.",
-  "google-cancelled": "Google sign-in was cancelled.",
-  "google-state-invalid": "This sign-in request expired. Please try again.",
-  "google-sign-in-failed": "Google sign-in could not be completed. Please try again.",
-  "google-email-unverified": "Google did not return a verified email address for this account.",
-  "google-account-conflict": "This email is already connected to another Google account.",
 };
 
 export default function AuthScreen({ mode, authError }) {
@@ -44,16 +29,6 @@ export default function AuthScreen({ mode, authError }) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [message, setMessage] = useState(authErrorMessages[authError] || "");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isRedirectingToGoogle, setIsRedirectingToGoogle] = useState(false);
-
-  function startGoogleSignIn() {
-    setIsRedirectingToGoogle(true);
-    const params = new URLSearchParams(window.location.search);
-    const redirectTo = params.get("redirectTo");
-    const url = new URL(`${API_BASE_URL}/auth/google`);
-    if (redirectTo?.startsWith("/") && !redirectTo.startsWith("//") && !redirectTo.includes("\\")) url.searchParams.set("redirectTo", redirectTo);
-    window.location.assign(url.toString());
-  }
 
   async function submitForm(event) {
     event.preventDefault();
@@ -122,9 +97,6 @@ export default function AuthScreen({ mode, authError }) {
           <h2>{isRegister ? "Create your account" : "Sign in to Northstar"}</h2>
           <p className="auth-subtitle">{isRegister ? "Set up your workspace in just a moment." : "Enter your details to access your dashboard."}</p>
 
-          <button className="auth-google" type="button" disabled={isRedirectingToGoogle} onClick={startGoogleSignIn}><GoogleMark/><span>{isRedirectingToGoogle ? "Redirecting to Google…" : "Continue with Google"}</span></button>
-          <div className="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
-
           <form className="auth-form" onSubmit={submitForm}>
             {isRegister && <Field label="Full name" name="name" placeholder="Your name" autoComplete="name"/>}
             <Field label="Email address" name="email" type="email" placeholder="you@company.com" autoComplete="email"/>
@@ -138,7 +110,7 @@ export default function AuthScreen({ mode, authError }) {
           </form>
           <p className="auth-switch">{isRegister ? "Already have a Northstar account?" : "Don’t have an account yet?"} <Link href={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></p>
         </div>
-        <div className="auth-legal"><span>© 2026 Northstar</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/help">Help</Link></div></div>
+        <div className="auth-legal"><span>© 2026 Northstar</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div>
       </section>
     </div>
   </main>;

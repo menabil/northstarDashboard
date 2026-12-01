@@ -4,6 +4,4 @@
 @import "./styles/controls-and-auth.css";
 @import "./styles/workspace-sections.css";
 @import "./styles/dashboard-polish.css";
-@import "./styles/landing.css";
-@import "./styles/reports.css";
-@import "./styles/help-and-public-pages.css";
+@import "./styles/public-pages.css";

@@ -6,7 +6,8 @@ import { LineIcon, Metric } from "../SectionPrimitives";
 export function ProductsContent({
   search,
   setSearch,
-  notify
+  notify,
+  onProductsLoaded
 }) {
   const blankProduct = {
     name: "",
@@ -38,13 +39,15 @@ export function ProductsContent({
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || "Could not load products.");
-      setItems(result.products || []);
+      const loaded = result.products || [];
+      setItems(loaded);
+      if (typeof onProductsLoaded === "function") onProductsLoaded(loaded.length);
     } catch (loadError) {
       setError(loadError.message || "Could not connect to the server.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [onProductsLoaded]);
   useEffect(() => {
     const request = window.setTimeout(loadProducts, 0);
     return () => window.clearTimeout(request);
@@ -103,7 +106,9 @@ export function ProductsContent({
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || "Could not save product.");
-      setItems(current => editing ? current.map(item => item.id === editing.id ? result.product : item) : [result.product, ...current]);
+      const nextItems = editing ? items.map(item => item.id === editing.id ? result.product : item) : [result.product, ...items];
+      setItems(nextItems);
+      if (typeof onProductsLoaded === "function") onProductsLoaded(nextItems.length);
       setEditing(null);
       setForm({
         ...blankProduct
@@ -126,7 +131,9 @@ export function ProductsContent({
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || "Could not delete product.");
-      setItems(current => current.filter(item => item.id !== deleteTarget.id));
+      const nextItems = items.filter(item => item.id !== deleteTarget.id);
+      setItems(nextItems);
+      if (typeof onProductsLoaded === "function") onProductsLoaded(nextItems.length);
       setDeleteTarget(null);
       setPage(current => Math.min(current, Math.max(0, Math.ceil((filtered.length - 1) / pageSize) - 1)));
       notify("Product deleted from your catalog.");
