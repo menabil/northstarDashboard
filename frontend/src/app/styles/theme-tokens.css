@@ -1,4 +1,4 @@
-/* Theme tokens: default/light mode */
+﻿/* Theme tokens: default/light mode */
 
 html,body {
   background: var(--background);
@@ -92,7 +92,7 @@ html,body {
   align-items: center;
   border-radius: 7px;
   display: flex;
-  font-size: 12px;
+  font-size: 13px;
   gap: 6px;
   height: 30px;
   padding: 0 9px;

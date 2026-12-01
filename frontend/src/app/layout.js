@@ -1,5 +1,4 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import { siteConfig } from "@/constants/site";
 import { themeBootstrapScript } from "@/lib/theme-bootstrap";
 import "./globals.css";
@@ -36,11 +35,9 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <Script
-        id="northstar-theme-init"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
-      />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
+      </head>
       <body className="min-h-screen">{children}</body>
     </html>
   );

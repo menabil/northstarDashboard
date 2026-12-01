@@ -5,6 +5,8 @@ export const metadata = {
   description: "Create your Northstar dashboard account.",
 };
 
+export const instant = false;
+
 export default async function RegisterPage({ searchParams }) {
   const params = await searchParams;
   return <AuthScreen mode="register" authError={params?.authError}/>;

@@ -3,8 +3,7 @@ const productSchema = new mongoose.Schema({
   owner: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "NorthstarUser",
-    required: true,
-    index: true
+    required: true
   },
   name: {
     type: String,

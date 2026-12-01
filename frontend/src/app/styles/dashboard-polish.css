@@ -1,4 +1,4 @@
-/* Premium dashboard treatment shared by overview and all workspace pages. */
+﻿/* Premium dashboard treatment shared by overview and all workspace pages. */
 
 .dashboard-shell {
   background: var(--background);
@@ -35,14 +35,13 @@
 .dashboard-shell .nav-link {
   border: 1px solid transparent;
   border-radius: 10px;
-  transition: background .18s,border-color .18s,color .18s,transform .18s;
+  transition: background .18s,border-color .18s,color .18s;
 }
 
 .dashboard-shell .nav-link:hover {
   background: var(--surface-soft);
   border-color: var(--line);
   color: var(--ink);
-  transform: translateX(2px);
 }
 
 .dashboard-shell .nav-link.active {
@@ -73,13 +72,12 @@
   gap: 11px;
   margin: 0;
   padding: 12px;
-  transition: border-color .18s,background .18s,transform .18s;
+  transition: border-color .18s,background .18s;
 }
 
 .dashboard-shell .sidebar-account:hover {
   background: linear-gradient(135deg,var(--accent-soft),var(--surface));
   border-color: var(--accent-border);
-  transform: translateY(-2px);
 }
 
 .dashboard-shell .sidebar-account:focus-visible {
@@ -93,7 +91,7 @@
   box-shadow: 0 4px 14px rgb(242 86 35 / 24%);
   color: #160904;
   flex: none;
-  font-size: 13px;
+  font-size: 14px;
   height: 42px;
   width: 42px;
 }
@@ -110,12 +108,12 @@
 
 .dashboard-shell .sidebar-account .profile-info strong {
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .dashboard-shell .sidebar-account .profile-info small {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .sidebar-account-arrow {
@@ -193,14 +191,14 @@
   color: var(--text-soft);
   display: grid;
   flex: 0 1 145px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   gap: 5px;
 }
 
 .products-filter-label span {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .products-filter {
@@ -210,7 +208,7 @@
   border-radius: 9px;
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   height: 44px;
   min-width: 0;
   padding: 0 11px;
@@ -229,7 +227,7 @@
 }
 
 .products-table th {
-  font-size: 11px;
+  font-size: 12px;
   height: 48px;
 }
 
@@ -252,7 +250,7 @@
   color: var(--accent);
   display: flex;
   flex: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   height: 44px;
   justify-content: center;
@@ -276,7 +274,7 @@
 
 .product-name-cell small {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 12px;
   max-width: 260px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -286,7 +284,7 @@
 .products-table .product-sku {
   color: var(--text-soft);
   font-family: var(--font-geist-mono),monospace;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
 }
 
@@ -298,13 +296,13 @@
 
 .product-stock-count small {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
 
 .product-stock-state {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 3px;
 }
 
@@ -330,7 +328,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--text-soft);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   min-height: 34px;
   padding: 0 10px;
@@ -439,7 +437,7 @@
 .product-form>label,.product-form-grid label {
   color: var(--text-soft);
   display: grid;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   gap: 7px;
 }
@@ -479,7 +477,7 @@
 
 .optional-label {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   margin-left: 4px;
 }
@@ -571,11 +569,11 @@
 }
 
 .products-page-type .products-filter-label {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .products-page-type .products-filter-label>span {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .products-page-type .products-filter {
@@ -584,7 +582,7 @@
 }
 
 .products-page-type .products-table th {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .products-page-type .products-table td {
@@ -596,11 +594,11 @@
 }
 
 .products-page-type .product-name-cell small {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .products-page-type .products-table .product-sku {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .products-page-type .product-stock-count {
@@ -608,16 +606,16 @@
 }
 
 .products-page-type .product-stock-count small,.products-page-type .product-stock-state {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .products-page-type .products-table .status {
-  font-size: 13px;
+  font-size: 14px;
   padding: 6px 11px;
 }
 
 .products-page-type .product-row-actions button {
-  font-size: 13px;
+  font-size: 14px;
   min-height: 38px;
   padding: 0 12px;
 }
@@ -627,7 +625,7 @@
 }
 
 .products-page-type .products-panel>.table-footer button {
-  font-size: 13px;
+  font-size: 14px;
   min-height: 38px;
 }
 
@@ -707,7 +705,7 @@
   border-radius: 999px;
   color: var(--accent);
   display: inline-flex;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   justify-content: center;
   min-height: 29px;
@@ -808,7 +806,7 @@
   border: 1px solid var(--accent-border);
   border-radius: 999px;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   padding: 5px 10px;
 }
@@ -907,18 +905,18 @@
     font-size: 21px !important;
   }
   .products-page-type .products-title-line .count-pill {
-    font-size: 11px;
+    font-size: 12px;
     padding: 3px 8px;
   }
   .products-page-type .products-heading p {
-    font-size: 13px !important;
+    font-size: 14px !important;
   }
   .products-page-type .products-actions {
     align-self: stretch;
   }
   .products-page-type .products-actions .button {
     flex: 1;
-    font-size: 13px;
+    font-size: 14px;
     min-height: 42px;
   }
   .products-page-type .products-toolbar {
@@ -929,7 +927,7 @@
     flex: unset;
   }
   .products-page-type .products-filter {
-    font-size: 13px;
+    font-size: 14px;
     height: 43px;
   }
 }
@@ -964,7 +962,7 @@
     font-size: 14px !important;
   }
   .products-page-type .product-metrics .stat-top {
-    font-size: 13px;
+    font-size: 14px;
   }
   .products-page-type .product-metrics .stat-value {
     font-size: 27px;
@@ -974,7 +972,7 @@
   }
   .products-page-type .products-actions .button {
     flex: 1;
-    font-size: 13px;
+    font-size: 14px;
     min-height: 43px;
   }
   .products-page-type .products-toolbar {
@@ -988,10 +986,10 @@
     flex: 1 1 calc(50% - 10px);
   }
   .products-page-type .products-filter-label>span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .products-page-type .products-filter {
-    font-size: 13px;
+    font-size: 14px;
     height: 43px;
   }
   .products-page-type .products-sort {
@@ -1013,7 +1011,7 @@
     gap: 11px;
   }
   .products-page-type .product-form>label,.products-page-type .product-form-grid label {
-    font-size: 13px;
+    font-size: 14px;
   }
   .products-page-type .product-form input,.products-page-type .product-form select,.products-page-type .product-form textarea {
     font-size: 14px;
@@ -1023,7 +1021,7 @@
   }
   .products-page-type .product-form-footer .button {
     flex: 1;
-    font-size: 13px;
+    font-size: 14px;
   }
   .products-page-type .products-error {
     margin: 12px;
@@ -1054,7 +1052,7 @@
 }
 
 .customers-page-type .customer-metrics .stat-foot {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .customers-page-type .customers-title-line h2 {
@@ -1075,11 +1073,11 @@
 }
 
 .customers-page-type .customer-sort-label {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .customers-page-type .customer-sort-label>span {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .customers-page-type .customer-sort {
@@ -1092,11 +1090,11 @@
 }
 
 .customers-page-type .segment-chip span {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .customers-page-type .customer-table th {
-  font-size: 12px;
+  font-size: 13px;
   height: 48px;
 }
 
@@ -1110,7 +1108,7 @@
 }
 
 .customers-page-type .customer-table .customer small {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .customers-page-type .customer-order-count {
@@ -1118,7 +1116,7 @@
 }
 
 .customers-page-type .customer-segment-badge {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .customers-page-type .customer-view-button {
@@ -1143,7 +1141,7 @@
 }
 
 .customers-page-type .customer-detail-grid span {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .customers-page-type .customer-detail-grid strong {
@@ -1214,7 +1212,7 @@
   border: 1px solid var(--accent-border);
   border-radius: 999px;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   padding: 5px 10px;
 }
@@ -1254,7 +1252,7 @@
 .customer-sort-label {
   color: var(--text-soft);
   display: grid;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   gap: 5px;
   margin-left: auto;
@@ -1263,7 +1261,7 @@
 
 .customer-sort-label>span {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .customer-sort {
@@ -1272,7 +1270,7 @@
   border-radius: 9px;
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   height: 44px;
   padding: 0 11px;
   width: 100%;
@@ -1285,7 +1283,7 @@
   border-radius: 9px;
   color: var(--text-soft);
   display: inline-flex;
-  font-size: 13px;
+  font-size: 14px;
   gap: 8px;
   height: 44px;
   padding: 0 12px;
@@ -1308,7 +1306,7 @@
 
 .customers-page-type .segment-chip {
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   padding: 9px 13px;
 }
@@ -1324,7 +1322,7 @@
   border-radius: 999px;
   color: var(--text-faint);
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   margin-left: 6px;
   min-width: 22px;
   padding: 2px 6px;
@@ -1363,7 +1361,7 @@
 .customers-page-type .customer-table th {
   background: var(--surface-soft);
   border-bottom: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   height: 45px;
   letter-spacing: .7px;
 }
@@ -1375,7 +1373,7 @@
 
 .customers-page-type .customer-table .customer-avatar {
   border: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   height: 38px;
   width: 38px;
 }
@@ -1387,7 +1385,7 @@
 
 .customers-page-type .customer-table .customer small {
   color: var(--text-faint);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .customers-page-type .customer-table tbody tr {
@@ -1419,7 +1417,7 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   display: inline-flex;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   justify-content: center;
   min-width: 36px;
@@ -1430,7 +1428,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   display: inline-flex;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 5px 10px;
 }
@@ -1451,7 +1449,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   padding: 8px 10px;
   white-space: nowrap;
@@ -1465,12 +1463,12 @@
 .customers-page-type .customers-panel>.table-footer {
   background: var(--surface-soft);
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 14px;
   padding: 15px 20px;
 }
 
 .customers-page-type .customers-panel>.table-footer button {
-  font-size: 13px;
+  font-size: 14px;
   height: 37px;
   padding: 0 13px;
 }
@@ -1569,7 +1567,7 @@
 
 .customer-detail-grid span {
   color: var(--text-faint);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .customer-detail-grid strong {
@@ -1608,7 +1606,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--text-soft);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   min-height: 34px;
   padding: 0 8px;
@@ -1710,14 +1708,14 @@
 .customer-form>label,.customer-form-grid label {
   color: var(--text-soft);
   display: grid;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   gap: 7px;
 }
 
 .customer-form>label>span,.customer-form-grid label>span {
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
 
@@ -1773,7 +1771,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.55;
   margin: 0 0 18px;
   padding: 12px;
@@ -1822,13 +1820,13 @@
     font-size: 15px;
   }
   .customers-page-type .customer-metrics .stat-top {
-    font-size: 13px;
+    font-size: 14px;
   }
   .customers-page-type .customer-metrics .stat-value {
     font-size: 27px;
   }
   .customers-page-type .customer-metrics .stat-foot {
-    font-size: 12px;
+    font-size: 13px;
   }
   .customers-page-type .customers-heading {
     padding: 16px;
@@ -1845,7 +1843,7 @@
     font-size: 21px !important;
   }
   .customers-page-type .customers-heading p {
-    font-size: 13px !important;
+    font-size: 14px !important;
   }
   .customers-page-type .customers-heading-actions {
     align-self: stretch;
@@ -1854,7 +1852,7 @@
     width: 100%;
   }
   .customers-page-type .customers-heading-actions .button {
-    font-size: 12px;
+    font-size: 13px;
     min-height: 42px;
     padding: 0 10px;
   }
@@ -1870,15 +1868,15 @@
     font-size: 14px;
   }
   .customers-page-type .customer-sort-label {
-    font-size: 12px;
+    font-size: 13px;
     margin: 0;
     width: 100%;
   }
   .customers-page-type .customer-sort-label>span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .customers-page-type .customer-sort {
-    font-size: 13px;
+    font-size: 14px;
     height: 43px;
   }
   .customers-page-type .customer-segments {
@@ -1887,7 +1885,7 @@
   }
   .customers-page-type .segment-chip {
     flex: none;
-    font-size: 12px;
+    font-size: 13px;
     padding: 8px 10px;
   }
   .customers-page-type .customer-table td {
@@ -1897,19 +1895,19 @@
     font-size: 15px;
   }
   .customers-page-type .customer-table .customer small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .customers-page-type .customers-panel>.table-footer {
     align-items: flex-start;
     flex-direction: column;
-    font-size: 13px;
+    font-size: 14px;
     gap: 12px;
   }
   .customers-page-type .customer-modal h2 {
     font-size: 23px;
   }
   .customers-page-type .customer-detail-grid span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .customers-page-type .customer-detail-grid strong {
     font-size: 14px;
@@ -1922,7 +1920,7 @@
   }
   .customer-form-actions .button,.customer-modal-actions .button {
     flex: 1;
-    font-size: 12px;
+    font-size: 13px;
     padding: 0 10px;
   }
   .customer-row-actions {
@@ -1938,13 +1936,13 @@
     font-size: 15px;
   }
   .customers-page-type .customer-metrics .stat-top {
-    font-size: 13px;
+    font-size: 14px;
   }
   .customers-page-type .customer-metrics .stat-value {
     font-size: 27px;
   }
   .customers-page-type .customer-metrics .stat-foot {
-    font-size: 12px;
+    font-size: 13px;
   }
   .customers-page-type .customers-heading {
     padding: 16px;
@@ -1961,7 +1959,7 @@
     font-size: 21px !important;
   }
   .customers-page-type .customers-heading p {
-    font-size: 13px !important;
+    font-size: 14px !important;
   }
   .customers-page-type .customers-heading-actions {
     align-self: stretch;
@@ -1970,7 +1968,7 @@
     width: 100%;
   }
   .customers-page-type .customers-heading-actions .button {
-    font-size: 12px;
+    font-size: 13px;
     min-height: 42px;
     padding: 0 10px;
   }
@@ -1986,15 +1984,15 @@
     font-size: 14px;
   }
   .customers-page-type .customer-sort-label {
-    font-size: 12px;
+    font-size: 13px;
     margin: 0;
     width: 100%;
   }
   .customers-page-type .customer-sort-label>span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .customers-page-type .customer-sort {
-    font-size: 13px;
+    font-size: 14px;
     height: 43px;
   }
   .customers-page-type .customer-clear-filters {
@@ -2006,7 +2004,7 @@
   }
   .customers-page-type .segment-chip {
     flex: none;
-    font-size: 12px;
+    font-size: 13px;
     padding: 8px 10px;
   }
   .customers-page-type .customer-table td {
@@ -2016,19 +2014,19 @@
     font-size: 15px;
   }
   .customers-page-type .customer-table .customer small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .customers-page-type .customers-panel>.table-footer {
     align-items: flex-start;
     flex-direction: column;
-    font-size: 13px;
+    font-size: 14px;
     gap: 12px;
   }
   .customers-page-type .customer-modal h2 {
     font-size: 23px;
   }
   .customers-page-type .customer-detail-grid span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .customers-page-type .customer-detail-grid strong {
     font-size: 14px;
@@ -2041,7 +2039,7 @@
   }
   .customer-form-actions .button,.customer-modal-actions .button {
     flex: 1;
-    font-size: 12px;
+    font-size: 13px;
     padding: 0 10px;
   }
   .customer-row-actions {
@@ -2091,7 +2089,7 @@
   border: 1px solid var(--line);
   border-radius: 15px;
   box-shadow: var(--shadow);
-  transition: border-color .2s,transform .2s,box-shadow .2s;
+  transition: border-color .2s,box-shadow .2s;
 }
 
 .dashboard-shell .stat-card {
@@ -2102,7 +2100,6 @@
 .dashboard-shell .stat-card:hover,.dashboard-shell .panel:hover {
   border-color: color-mix(in srgb,var(--accent) 42%,var(--line));
   box-shadow: 0 14px 36px rgb(0 0 0 / 9%);
-  transform: translateY(-2px);
 }
 
 .dashboard-shell .stat-top {
@@ -2168,7 +2165,7 @@
 
 .dashboard-shell .panel-heading p,.dashboard-shell .orders-heading p {
   color: var(--text-faint);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .dashboard-shell .chart-summary {
@@ -2181,7 +2178,7 @@
 }
 
 .dashboard-shell .chart-summary .trend {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .dashboard-shell .chart-area {
@@ -2267,14 +2264,14 @@
 }
 
 .dashboard-shell th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .75px;
   height: 42px;
 }
 
 .dashboard-shell td {
   height: 60px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .dashboard-shell tbody tr {
@@ -2287,24 +2284,24 @@
 
 .dashboard-shell .customer-avatar {
   border: 1px solid var(--line);
-  font-size: 10px;
+  font-size: 12px;
   height: 34px;
   width: 34px;
 }
 
 .dashboard-shell .status {
   border: 1px solid currentColor;
-  font-size: 11px;
+  font-size: 12px;
   padding: 5px 10px;
 }
 
 .dashboard-shell .table-footer {
-  font-size: 12px;
+  font-size: 13px;
   padding: 15px 20px;
 }
 
 .dashboard-shell .page-footer {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .dashboard-shell .orders-heading h2 {
@@ -2343,7 +2340,7 @@
 }
 
 .dashboard-shell .orders-panel th {
-  font-size: 12px;
+  font-size: 13px;
   height: 48px;
 }
 
@@ -2357,11 +2354,11 @@
 }
 
 .dashboard-shell .orders-panel .customer small,.dashboard-shell .orders-panel .status {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .dashboard-shell .orders-panel .customer-avatar {
-  font-size: 11px;
+  font-size: 12px;
   height: 38px;
   width: 38px;
 }
@@ -2377,7 +2374,7 @@
 }
 
 .dashboard-shell .orders-panel .table-footer button {
-  font-size: 13px;
+  font-size: 14px;
   height: 38px;
   padding: 0 15px;
 }
@@ -2438,7 +2435,7 @@
     font-size: 14px;
   }
   .dashboard-shell .orders-panel .customer small,.dashboard-shell .orders-panel .status {
-    font-size: 12px;
+    font-size: 13px;
   }
   .dashboard-shell .orders-panel .table-footer {
     align-items: flex-start;

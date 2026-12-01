@@ -1,10 +1,10 @@
-/* Rounded outline and orange CTA buttons inspired by the reference */
+﻿/* Rounded outline and orange CTA buttons inspired by the reference */
 
 .button {
   border-radius: 999px;
   min-height: 38px;
   padding: 0 17px;
-  transition: background-color .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s;
+  transition: background-color .18s,border-color .18s,color .18s,box-shadow .18s;
 }
 
 .button-primary {
@@ -19,7 +19,6 @@
   background: #ff6939;
   border-color: #ff6939;
   box-shadow: 0 7px 20px #f2562340;
-  transform: translateY(-1px);
 }
 
 .button-light {
@@ -290,11 +289,11 @@ button:focus-visible {
     padding: 14px 12px;
   }
   .orders-heading h2 {
-    font-size: 13px;
+    font-size: 14px;
   }
   .view-all {
     flex: none;
-    font-size: 10px;
+    font-size: 12px;
     padding: 0 12px;
   }
   .page-footer {
@@ -318,7 +317,7 @@ button:focus-visible {
     display: none;
   }
   .breadcrumb strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .top-actions {
     gap: 5px;
@@ -339,7 +338,7 @@ button:focus-visible {
     font-size: 20px;
   }
   .heading-actions .button {
-    font-size: 11px;
+    font-size: 12px;
     gap: 5px;
     padding: 0 7px;
   }
@@ -452,7 +451,7 @@ button:focus-visible {
   align-items: center;
   color: var(--accent);
   display: inline-flex;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   gap: 8px;
   letter-spacing: 1.5px;
@@ -533,13 +532,13 @@ button:focus-visible {
   align-items: center;
   color: var(--auth-muted);
   display: flex;
-  font-size: 11px;
+  font-size: 12px;
   justify-content: space-between;
 }
 
 .preview-card-top b {
   color: var(--accent);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -596,7 +595,7 @@ button:focus-visible {
 .preview-axis {
   color: var(--auth-faint);
   display: flex;
-  font-size: 7px;
+  font-size: 12px;
   justify-content: space-between;
   letter-spacing: .5px;
   margin-top: 8px;
@@ -635,16 +634,16 @@ button:focus-visible {
 
 .preview-float small {
   color: var(--auth-muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .preview-float strong {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .preview-float>b {
   color: #65bd86;
-  font-size: 9px;
+  font-size: 12px;
   margin-left: 6px;
 }
 
@@ -652,7 +651,7 @@ button:focus-visible {
   align-items: center;
   color: var(--auth-muted);
   display: flex;
-  font-size: 10px;
+  font-size: 12px;
   justify-content: space-between;
   letter-spacing: .4px;
   margin-top: 22px;
@@ -689,7 +688,7 @@ button:focus-visible {
   align-items: center;
   color: var(--auth-muted);
   display: flex;
-  font-size: 11px;
+  font-size: 12px;
   gap: 7px;
   justify-content: flex-end;
 }
@@ -711,7 +710,7 @@ button:focus-visible {
 }
 
 .auth-kicker {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.7px;
 }
 
@@ -723,7 +722,7 @@ button:focus-visible {
 
 .auth-subtitle {
   color: var(--auth-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   margin: 0 0 26px;
 }
@@ -740,7 +739,7 @@ button:focus-visible {
 
 .auth-field>span,.auth-password-heading {
   color: var(--auth-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -749,7 +748,7 @@ button:focus-visible {
   border: 1px solid var(--auth-border);
   border-radius: 9px;
   color: var(--auth-text);
-  font-size: 12px;
+  font-size: 13px;
   height: 43px;
   outline: none;
   padding: 0 13px;
@@ -774,7 +773,7 @@ button:focus-visible {
 }
 
 .auth-password-heading a {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .auth-password-wrap {
@@ -809,7 +808,7 @@ button:focus-visible {
   align-items: flex-start;
   color: var(--auth-muted);
   display: flex;
-  font-size: 10px;
+  font-size: 12px;
   gap: 8px;
   line-height: 1.55;
 }
@@ -834,7 +833,7 @@ button:focus-visible {
   box-shadow: 0 5px 16px color-mix(in srgb,var(--accent) 18%,transparent);
   color: #171717;
   display: flex;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   height: 44px;
   justify-content: center;
@@ -856,7 +855,6 @@ button:focus-visible {
   border-color: var(--accent);
   box-shadow: none;
   color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .auth-submit:focus-visible,.password-toggle:focus-visible {
@@ -869,7 +867,7 @@ button:focus-visible {
   border: 1px solid var(--auth-error-border);
   border-radius: 8px;
   color: var(--auth-error-text);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   margin: 0;
   padding: 10px 12px;
@@ -877,7 +875,7 @@ button:focus-visible {
 
 .auth-switch {
   color: var(--auth-muted);
-  font-size: 11px;
+  font-size: 12px;
   margin: 21px 0 0;
   text-align: center;
 }
@@ -887,7 +885,7 @@ button:focus-visible {
   border-top: 1px solid var(--auth-divider);
   color: var(--auth-faint);
   display: flex;
-  font-size: 9px;
+  font-size: 12px;
   justify-content: space-between;
   padding-top: 17px;
 }
@@ -969,7 +967,7 @@ button:focus-visible {
     padding-right: 20px;
   }
   .auth-topline {
-    font-size: 10px;
+    font-size: 12px;
   }
   .auth-form-wrap h2 {
     font-size: 27px;
